@@ -1,0 +1,229 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  body {
+    background-color: #f8f8f8;
+    color: #333;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    border-bottom: 1px solid #ddd;
+    background-color: white;
+  }
+  
+  .logo {
+    height: 60px;
+  }
+  
+  nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    transition: color 0.2s;
+  }
+  
+  nav a:hover {
+    color: #007bff;
+  }
+  main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+  
+  .profesores {
+    width: 30%;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .profesores h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #666;
+  }
+  
+  .profesores strong {
+    margin-bottom: 10px;
+  }
+  
+  .profesores ul {
+    list-style: none;
+    margin-top: 10px;
+    overflow-y: auto;
+    flex: 1;
+    max-height: 100%;
+    padding-right: 10px;
+  }
+  
+  .profesores li {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f8f8f8;
+    transition: background-color 0.2s;
+  }
+  
+  .profesores li:hover {
+    background-color: #f8f8f8;
+    cursor: pointer;
+  }
+  
+  .materias {
+    flex: 1;
+    background-color: #f8f8f8;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  
+  .materias ul {
+    list-style: none;
+    flex: 1;
+    overflow-y: auto;  
+    padding-right: 10px;
+    max-height: calc(100vh - 220px); 
+  }
+  
+  .materias li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    background-color: #f0e6ff;
+    padding: 10px;
+    border-radius: 12px;
+    transition: background-color 0.2s;
+  }
+  
+  .materias li:hover {
+    background-color: #e4d8ff;
+  }
+  
+  .materias li span.avatar {
+    background-color: #cdb5ff;
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+    font-weight: bold;
+  }
+  
+  footer {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    background-color: white;
+    border-top: 1px solid #ddd;
+  }
+  
+  .footer-label {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border-radius: 20px;
+    background-color: #e3d5f8;
+    margin: 0 5px;
+  }
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+  
+  .modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+  .estado-btn {
+    margin-left: 4px;
+    padding: 5px 8px;
+    border: none;
+    border-radius: 4px;
+    background-color: lightgray;
+    color: #000;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  
+  .estado-btn.selected {
+    background-color: steelblue;
+    color: white;
+    font-weight: bold;
+  }
+  
+  .btn-baja {
+    padding: 5px 8px;
+    background-color: crimson;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  #listaProfesores li {
+    transition: background-color 0.3s ease;
+  }
+  
+  #listaProfesores li:hover {
+    background-color: #f0f8ff;
+  }
+  
+  #listaProfesores li.seleccionado {
+    background-color: #d0ebff;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.15);
+  }
+  .modificar-materia-btn {
+    background-color: #ffc107;
+    border: none;
+    color: #000;
+    padding: 5px 10px;
+    margin-left: 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .modificar-materia-btn:hover {
+    background-color: #e0a800;
+  }
+  

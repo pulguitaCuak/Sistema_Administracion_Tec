@@ -1,0 +1,21 @@
+<?php
+require '../conex.php';
+
+header('Content-Type: application/json');
+
+try {
+    $stmt = $conn->prepare("
+        SELECT l.ID_LIC, l.FK_DOC, l.FK_CUR_MAT, l.FECHA_INICIO, l.FECHA_FIN, 
+               l.MOTIVO, l.FECHA_REGISTRO, t.NOMBRE_TIPO
+        FROM licencias l
+        LEFT JOIN tipo_de_licencia t ON l.FK_TIPO_LIC = t.ID_TIPO_LIC
+        ORDER BY l.FECHA_INICIO DESC
+    ");
+    $stmt->execute();
+    $licencias = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    echo json_encode(['status' => 'success', 'data' => $licencias]);
+
+} catch (PDOException $e) {
+    echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
+}

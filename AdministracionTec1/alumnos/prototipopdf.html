@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>PDF con Logo y Tabla</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <button onclick="generarPDF()">Generar y Previsualizar PDF</button>
+
+  <img id="logo" src="assets/logos/escuela.png" style="display: none;">
+
+  <script>
+  async function generarPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+
+    const img = document.getElementById("logo");
+    doc.addImage(img, 'PNG', 170, 5, 30, 25);
+
+    doc.text("Escuela de enseñanza Técnica Nº1 'José de San Martín'", 10, 10);
+    doc.setFontSize(12);
+    doc.text("Listado de Alumnos", 10, 20);
+    doc.setFontSize(10);
+
+    try {
+      const response = await fetch('alumnos/obtener_todos_los_alumnos.php');
+      const data = await response.json();
+
+      // Adaptado a los campos devueltos: NOMBRE, APELLIDO, DNI, Fecha
+      const alumnos = data.map(alumno => [
+        alumno.NOMBRE,
+        alumno.APELLIDO,
+        alumno.DNI,
+        alumno.Fecha
+      ]);
+
+      doc.autoTable({
+        startY: 30,
+        head: [["Nombre", "Apellido", "DNI", "Fecha"]],
+        body: alumnos,
+        styles: {
+          fontSize: 9,
+          cellPadding: 2,
+        },
+        headStyles: {
+          fillColor: [0, 0, 0],
+          textColor: 255,
+          fontStyle: 'bold',
+        },
+      });
+
+      const pdfURL = doc.output('bloburl');
+      window.open(pdfURL, '_blank');
+
+    } catch (error) {
+      console.error("Error al obtener los datos de la API:", error);
+      alert("No se pudieron cargar los alumnos.");
+    }
+  }
+</script>
+
+
+</body>
+</html>
